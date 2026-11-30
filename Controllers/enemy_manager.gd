@@ -24,4 +24,5 @@ func _on_enemy_killed():
 	print("someone died")
 	num_enemies -= 1
 	if num_enemies == 1:
+		GameManager.go_to_next_level()
 		level_completed.emit()

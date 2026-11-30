@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://cb35h53mrmocn"]
+
+[ext_resource type="Script" uid="uid://bsvtidpwwvoyd" path="res://UI/main_menu.gd" id="1_p8ccj"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_5yyqw"]
+load_path = "res://.godot/imported/Screenshot 2026-11-30 at 1.09.51 PM.png-b9047babfb92903c00545484b24d2788.ctex"
+
+[sub_resource type="LabelSettings" id="LabelSettings_wm2rb"]
+font_size = 128
+outline_size = 25
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 20
+shadow_color = Color(0.1148968, 0.11489681, 0.1148968, 0)
+
+[node name="MainMenu" type="CanvasLayer" unique_id=1020033637]
+
+[node name="Control" type="Control" parent="." unique_id=995665258]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_p8ccj")
+
+[node name="CenterContainer" type="CenterContainer" parent="Control" unique_id=286792196]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+
+[node name="TextureRect" type="TextureRect" parent="Control/CenterContainer" unique_id=2025111267]
+layout_mode = 2
+texture = SubResource("CompressedTexture2D_5yyqw")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Control/CenterContainer" unique_id=1342918027]
+layout_mode = 2
+theme_override_constants/separation = 50
+
+[node name="Title" type="Label" parent="Control/CenterContainer/VBoxContainer" unique_id=1368591017]
+layout_mode = 2
+text = "Shift Game"
+label_settings = SubResource("LabelSettings_wm2rb")
+
+[node name="StartBtn" type="Button" parent="Control/CenterContainer/VBoxContainer" unique_id=325637943]
+layout_mode = 2
+theme_override_font_sizes/font_size = 64
+text = "Start"
+
+[connection signal="pressed" from="Control/CenterContainer/VBoxContainer/StartBtn" to="Control" method="_on_start_btn_pressed"]

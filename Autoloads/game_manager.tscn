@@ -27,8 +27,10 @@ shader_parameter/transparency = 1.0
 [node name="GameManager" type="Node" unique_id=1502673662]
 process_mode = 3
 script = ExtResource("1_rtikh")
+level_paths = Array[String](["uid://cb35h53mrmocn", "uid://cuioqo2itgiix", "uid://drsc1r65focfl"])
 
 [node name="HUD" parent="." unique_id=1850712207 instance=ExtResource("2_c6lji")]
+visible = false
 
 [node name="Debug" parent="." unique_id=994838842 instance=ExtResource("2_mx4pe")]
 visible = false

@@ -4,6 +4,8 @@
 
 [resource]
 script = ExtResource("1_m05ig")
+health_damage = 2.0
+stun_damage = 2.0
 cooldown = 0.15
 speed = 50.0
 metadata/_custom_type_script = "uid://8qtm6e8go3rc"

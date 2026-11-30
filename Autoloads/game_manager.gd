@@ -4,33 +4,36 @@ extends Node
 @onready var speed_lines: TextureRect = $CanvasLayer/SpeedLines
 @onready var color_rect: ColorRect = $CanvasLayer/ColorRect
 
+@export_file("*.tscn") var level_paths: Array[String] = []
+var current_scene: int = 0
+
 enum GameState{
 	MAIN_MENU,
 	PLAYING,
 	PAUSED
 }
 
-var state: GameState = GameState.PLAYING
+var state: GameState = GameState.MAIN_MENU
 
 
 #this forces capture for web export i guess
 func _input(event: InputEvent) -> void:
-	if event is InputEventMouseButton and event.pressed:
-		if event.button_index == MOUSE_BUTTON_LEFT:
-			if Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
-				Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
-				get_viewport().set_input_as_handled() # Prevents unwanted side-effects
-
-
+	#if event is InputEventMouseButton and event.pressed:
+		#if event.button_index == MOUSE_BUTTON_LEFT:
+			#if Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
+				#Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+				#get_viewport().set_input_as_handled() # Prevents unwanted side-effects
 	if event.is_action_pressed("ui_cancel"): # "ui_cancel" maps to Escape by default
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 		
 		
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-
-	# capture mouse by default for now
-	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	#change scene to main_menu and state as well
+	change_state(GameState.MAIN_MENU)
+	get_tree().change_scene_to_file(level_paths[current_scene])
+	
+	
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -57,10 +60,11 @@ func change_state(new_state: GameState) -> void:
 	#handle entering state:
 	match new_state:
 		GameState.MAIN_MENU:
-			pass
+			$HUD.visible = false
 		GameState.PLAYING:
 			# needs to have mouse captured when entering playing state
 			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+			$HUD.visible = true
 		GameState.PAUSED:
 			#entering pause needs to pause the game and free mouse
 			get_tree().paused = true
@@ -96,3 +100,10 @@ func set_speed_lines(value: bool, duration: float) -> void:
 	
 func _on_level_completed() -> void:
 	print("level_completed")
+
+func go_to_next_level() -> void:
+	#fade_to_black(1)
+	current_scene += 1
+	if current_scene >= level_paths.size():
+		current_scene = 0
+	get_tree().change_scene_to_file(level_paths[current_scene])
